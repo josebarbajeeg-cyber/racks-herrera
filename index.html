@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racks Herrera | Racks industriales y muebles de oficina en Jalisco</title>
+<meta name="description" content="Fabricamos racks, anaqueles, lockers y gabinetes metálicos en Tlajomulco, Jalisco. Mini rack desde $1,299. Tienda en Guadalajara y envíos a todo México.">
+<link rel="canonical" href="https://josebarbajeeg-cyber.github.io/racks-herrera/">
+<meta name="theme-color" content="#E2E7EC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Racks Herrera: racks de acero directos de fábrica">
+<meta property="og:description" content="Arma tu rack en 3D, elige color y cotiza por WhatsApp. Desde $1,299.">
+<meta property="og:url" content="https://josebarbajeeg-cyber.github.io/racks-herrera/">
+<meta property="og:image" content="https://josebarbajeeg-cyber.github.io/racks-herrera/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Store","name":"Racks Herrera, tienda Guadalajara","url":"https://josebarbajeeg-cyber.github.io/racks-herrera/","image":"https://josebarbajeeg-cyber.github.io/racks-herrera/img/compartir.jpg","telephone":"+52 33 1648 5844","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Enrique Díaz de León Nte. 1254, Col. Mezquitán Country","addressLocality":"Guadalajara","addressRegion":"Jalisco","addressCountry":"MX"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:30"}]},
+{"@type":"LocalBusiness","name":"Racks Herrera, fábrica Tlajomulco","url":"https://josebarbajeeg-cyber.github.io/racks-herrera/","image":"https://josebarbajeeg-cyber.github.io/racks-herrera/img/compartir.jpg","telephone":"+52 322 350 5201","address":{"@type":"PostalAddress","streetAddress":"Fresno 52, Col. Los Sauces","addressLocality":"Tlajomulco de Zúñiga","addressRegion":"Jalisco","addressCountry":"MX"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"14:30"}]}
+]}
+</script>
+</head>
+<body>
+<a class="salto" href="#catalogo">Ir al catálogo</a>
+
+<header class="barra">
+  <a href="#inicio" class="barra__logo" aria-label="Racks Herrera, inicio"><img src="img/logo.png" width="408" height="375" alt="Racks Herrera"></a>
+  <nav class="barra__nav" id="menu" aria-label="Principal">
+    <a href="#armar">Arma tu rack</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#fabrica">Fábrica</a>
+    <a href="#acabados">Acabados</a>
+    <a href="#ubicaciones">Ubicaciones</a>
+  </nav>
+  <a class="boton boton--wa barra__cta" data-wa="Hola, quiero cotizar.">WhatsApp</a>
+  <button class="barra__menu" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<main>
+<div class="escena" id="inicio">
+  <div class="escena__lienzo" aria-hidden="true">
+    <canvas id="rack3d"></canvas>
+    <img class="escena__respaldo" src="img/industrial.webp" alt="">
+    <div class="cotas"><span data-cota="ancho"></span><span data-cota="alto"></span><span data-cota="fondo"></span></div>
+  </div>
+
+  <section class="portada">
+    <h1>Racks de acero, directos de fábrica</h1>
+    <p>Los cortamos, soldamos y pintamos en Tlajomulco, Jalisco. Desde $1,299, con envíos a todo México.</p>
+    <div class="acciones">
+      <a class="boton boton--naranja" href="#armar">Armar mi rack</a>
+      <a class="boton boton--linea" href="#catalogo">Ver catálogo</a>
+    </div>
+  </section>
+
+  <section class="armar" id="armar" aria-labelledby="t-armar">
+    <form class="panel" onsubmit="return false">
+      <h2 id="t-armar">Arma tu rack</h2>
+      <fieldset>
+        <legend>Modelo</legend>
+        <div class="opciones opciones--modelo" id="op-modelo"></div>
+      </fieldset>
+      <fieldset id="fs-niveles">
+        <legend>Niveles</legend>
+        <div class="opciones" id="op-niveles"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Color: <output id="color-nombre"></output></legend>
+        <div class="muestras" id="op-color"></div>
+      </fieldset>
+      <button type="button" class="carga" id="cargar" aria-pressed="false">Ponerle carga</button>
+      <div class="panel__total">
+        <p><output id="precio"></output><span id="resumen" aria-live="polite"></span></p>
+        <a class="boton boton--wa" id="wa-armar">Cotizar este rack</a>
+      </div>
+      <p class="nota">El color y el envío se confirman al cotizar.</p>
+    </form>
+  </section>
+</div>
+
+<section class="catalogo" id="catalogo" aria-labelledby="t-catalogo">
+  <div class="encabezado">
+    <h2 id="t-catalogo">Todo lo que sale de la planta</h2>
+    <p>Toca un producto para ver medidas, colores y la lista de precios completa.</p>
+  </div>
+  <div class="estante" id="estante"></div>
+  <p class="catalogo__pdf"><a href="catalogo-racks-herrera-2026.pdf" target="_blank" rel="noopener">Abrir el catálogo 2026 en PDF (14 MB)</a></p>
+</section>
+
+<section class="fabrica" id="fabrica" aria-labelledby="t-fabrica">
+  <div class="fabrica__fijo">
+    <div class="encabezado">
+      <h2 id="t-fabrica">Así se hace un rack</h2>
+      <p>Imágenes reales de nuestra planta, de la lámina al empaque.</p>
+    </div>
+    <div class="linea" tabindex="0" role="group" aria-label="Proceso de fabricación, desplázate a los lados">
+      <ol class="linea__riel" id="riel">
+        <li><div class="pieza"><video src="video/corte.mp4" poster="img/v-corte.jpg" muted loop playsinline preload="none"></video><h3>1. Corte</h3><p>Habilitamos postes, vigas y soportes, y revisamos cada arista.</p></div></li>
+        <li><div class="pieza"><video src="video/soldadura.mp4" poster="img/v-soldadura.jpg" muted loop playsinline preload="none"></video><h3>2. Soldadura</h3><p>Unimos marcos, diagonales y bases para cargar hasta 300 kg por nivel.</p></div></li>
+        <li><div class="pieza"><video src="video/pintura.mp4" poster="img/v-pintura.jpg" muted loop playsinline preload="none"></video><h3>3. Pintura en polvo</h3><p>Aplicamos pintura electrostática anticorrosiva en cabina.</p></div></li>
+        <li><div class="pieza"><video src="video/horneado.mp4" poster="img/v-horneado.jpg" muted loop playsinline preload="none"></video><h3>4. Horneado</h3><p>La cadena aérea lleva las piezas a curar. El calor fija el color contra rayones y humedad.</p></div></li>
+        <li><div class="pieza"><video src="video/inventario.mp4" poster="img/v-inventario.jpg" muted loop playsinline preload="none"></video><h3>5. Inventario</h3><p>Guardamos postes y charolas listos para surtir pedidos inmediatos.</p></div></li>
+        <li><div class="pieza"><img src="img/empaque.webp" width="810" height="1080" loading="lazy" alt="Mueble metálico envuelto en película plástica, listo para enviarse"><h3>6. Empaque</h3><p>Emplayamos todo para que lo recojas en planta o viaje a tu ciudad.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="acabados" id="acabados" aria-labelledby="t-acabados">
+  <div class="encabezado">
+    <h2 id="t-acabados">Píntalo del color de tu negocio</h2>
+    <p>Todos estos racks ya salieron de fábrica. Elige uno y pintamos así tu rack en 3D.</p>
+  </div>
+  <div class="tiras" id="tiras"></div>
+  <figure class="proyecto">
+    <img src="img/bodega.webp" width="1024" height="768" loading="lazy" alt="Bodega con filas de racks azules con vigas naranjas recién instalados">
+    <figcaption>
+      <h3>¿Vas a equipar una bodega completa?</h3>
+      <p>El rack picking se conecta en filas continuas y crece contigo. Mándanos las medidas del espacio y te cotizamos el proyecto.</p>
+      <a class="boton boton--naranja" data-wa="Hola, quiero cotizar un proyecto de racks para una bodega completa.">Cotizar un proyecto</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="ubicaciones" id="ubicaciones" aria-labelledby="t-ubi">
+  <h2 id="t-ubi">Ven a verlos en persona</h2>
+  <div class="sedes">
+    <article class="sede" data-abre="10" data-cierra="18" data-sab="14.5">
+      <iframe title="Mapa de la tienda en Guadalajara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Av.%20Enrique%20D%C3%ADaz%20de%20Le%C3%B3n%20Nte%201254%2C%20Guadalajara%2C%20Jalisco&z=16&hl=es&output=embed"></iframe>
+      <h3>Tienda Guadalajara</h3>
+      <p class="estado"></p>
+      <address>Av. Enrique Díaz de León Nte. 1254, esquina Durango<br>Col. Mezquitán Country, Guadalajara</address>
+      <p>Lunes a viernes de 10:00 a 18:00<br>Sábado de 10:00 a 14:30</p>
+      <p class="sede__enlaces"><a href="https://www.google.com/maps/search/?api=1&query=Av.+Enrique+D%C3%ADaz+de+Le%C3%B3n+Nte+1254%2C+Guadalajara%2C+Jalisco" target="_blank" rel="noopener">Cómo llegar a la tienda</a> <a href="tel:+523316485844">Llamar al 33 1648 5844</a></p>
+    </article>
+    <article class="sede" data-abre="8" data-cierra="18" data-sab="14.5">
+      <iframe title="Mapa de la fábrica en Tlajomulco" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Fresno%2052%2C%20Col.%20Los%20Sauces%2C%2045640%20Santa%20Cruz%20del%20Valle%2C%20Jal.&z=16&hl=es&output=embed"></iframe>
+      <h3>Fábrica Tlajomulco</h3>
+      <p class="estado"></p>
+      <address>Fresno 52, Col. Los Sauces, a 2 cuadras de Adolf Horn<br>Tlajomulco de Zúñiga, Jalisco</address>
+      <p>Lunes a viernes de 8:00 a 18:00<br>Sábado de 8:00 a 14:30</p>
+      <p class="sede__enlaces"><a href="https://www.google.com/maps/place/Fresno+52,+Col.+Los+Sauces,+45640+Santa+Cruz+del+Valle,+Jal./@20.5511963,-103.3526864,17z" target="_blank" rel="noopener">Cómo llegar a la fábrica</a> <a data-wa="Hola, quiero visitar la fábrica.">Avisar que voy</a></p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="pie__frase">Organiza tu espacio, impulsa tu negocio.</p>
+  <a class="pie__tel" data-wa="Hola, quiero cotizar.">322 350 5201</a>
+  <p>Escríbenos por WhatsApp para cotizar por volumen, colores especiales o envíos a tu ciudad.</p>
+  <p class="pie__legal">Racks Herrera, racks y muebles de oficina. Precios en pesos mexicanos, sujetos a cambio sin previo aviso.</p>
+</footer>
+
+<a class="wa-flotante boton boton--wa" data-wa="Hola, quiero cotizar.">Cotizar por WhatsApp</a>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+  <button class="ficha__cerrar" aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__cuerpo"></div>
+</dialog>
+
+<script src="js/sitio.js" defer></script>
+<script src="js/rack3d.js" type="module"></script>
+</body>
+</html>
